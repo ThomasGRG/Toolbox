@@ -109,9 +109,12 @@ fun MainScreen() {
         mutableStateOf(false)
     }
 
-    var soundFixerRingtone by remember(key1 = context) {
+    var soundFixerRingtone: String? by remember(key1 = context) {
         mutableStateOf(
-            ToolboxPreferences.getSoundFixerRingtone(context)
+            ToolboxPreferences.getSoundFixerRingtone(context).let {
+                val index = it?.indexOf("_") ?: return@let it
+                it.substring(index + 1)
+            }
         )
     }
 
