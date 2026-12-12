@@ -221,7 +221,7 @@ fun Context.setupSunlightSchedule(sunlightSchedule: SunlightSchedule) {
 
     val (startMillis, endMillis) = sunlightSchedule.getTimeRangeMillis()
 
-    alarmManager.set(
+    alarmManager.setExact(
         AlarmManager.RTC_WAKEUP,
         startMillis,
         startPendingIntent,
